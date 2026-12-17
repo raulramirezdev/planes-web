@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Planes de página web · Diseño web a medida</title>
+  <style>
+    *, *::before, *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-color: #0b0c0e;
+      color: #ffffff;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI Variable Text", "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      min-height: 100vh;
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      position: relative;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Background Top-Right Aurora Glow */
+    .bg-aurora {
+      position: fixed;
+      top: -320px;
+      left: 0;
+      right: 0;
+      height: 680px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.55;
+      background:
+        radial-gradient(ellipse 40% 60% at 12% 50%, rgba(61, 220, 132, 0.85) 0%, transparent 70%),
+        radial-gradient(ellipse 35% 55% at 45% 45%, rgba(198, 232, 58, 0.55) 0%, transparent 70%),
+        radial-gradient(ellipse 35% 55% at 68% 50%, rgba(255, 176, 46, 0.65) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 92% 50%, rgba(255, 50, 30, 0.85) 0%, transparent 70%);
+      filter: blur(70px);
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      max-width: 1360px;
+      padding: 64px 28px 80px 28px;
+    }
+
+    /* Header Section */
+    .header {
+      margin-bottom: 52px;
+      max-width: 720px;
+    }
+
+    .eyebrow {
+      display: inline-block;
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: #7ee3be;
+      margin-bottom: 14px;
+    }
+
+    .header h1 {
+      font-size: clamp(2.3rem, 4.2vw, 3.5rem);
+      font-weight: 400;
+      line-height: 1.12;
+      letter-spacing: -0.03em;
+      color: #f4f5f6;
+      margin-bottom: 16px;
+    }
+
+    .header p {
+      font-size: 1.02rem;
+      font-weight: 400;
+      color: #a1a6ad;
+      line-height: 1.55;
+    }
+
+    /* Pricing Cards Grid - 4 Columns */
+    .cards-grid {
+      display: grid;
+      grid-template-columns: repeat(4, 1fr);
+      gap: 20px;
+      align-items: stretch;
+    }
+
+    @media (max-width: 1180px) {
+      .cards-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (max-width: 660px) {
+      .cards-grid {
+        grid-template-columns: 1fr;
+        max-width: 440px;
+        margin: 0 auto;
+      }
+    }
+
+    /* Individual Card */
+    .card {
+      position: relative;
+      background: #141517;
+      border-radius: 16px;
+      padding: 72px 26px 28px 26px;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      border: 1px solid rgba(255, 255, 255, 0.07);
+      box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45);
+      transition: transform 0.25s ease, border-color 0.25s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .card-featured {
+      border-color: rgba(130, 227, 182, 0.35);
+      box-shadow: 0 28px 56px rgba(18, 120, 102, 0.24);
+    }
+
+    .badge-popular {
+      position: absolute;
+      top: 18px;
+      right: 18px;
+      z-index: 2;
+      background: rgba(13, 22, 21, 0.85);
+      color: #82e3b6;
+      border: 1px solid rgba(130, 227, 182, 0.45);
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 999px;
+      backdrop-filter: blur(6px);
+    }
+
+    /* Card Top Glows */
+    .card::before {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 185px;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-esencial::before {
+      background:
+        radial-gradient(ellipse 95% 80% at 60% 0%, rgba(205, 255, 220, 0.85) 0%, rgba(55, 205, 120, 0.56) 40%, rgba(15, 110, 65, 0.24) 70%, transparent 100%);
+    }
+
+    .card-profesional::before {
+      background:
+        radial-gradient(ellipse 105% 80% at 55% 0%, rgba(248, 255, 205, 0.92) 0%, rgba(195, 225, 60, 0.62) 40%, rgba(110, 145, 25, 0.26) 72%, transparent 100%);
+    }
+
+    .card-premium::before {
+      background:
+        radial-gradient(ellipse 95% 80% at 50% 0%, rgba(255, 232, 195, 0.90) 0%, rgba(255, 150, 40, 0.64) 40%, rgba(170, 80, 15, 0.26) 72%, transparent 100%);
+    }
+
+    .card-medida::before {
+      background:
+        radial-gradient(ellipse 95% 80% at 45% 0%, rgba(255, 205, 185, 0.88) 0%, rgba(255, 65, 25, 0.66) 40%, rgba(160, 25, 8, 0.28) 72%, transparent 100%);
+    }
+
+    .card::after {
+      content: "";
+      position: absolute;
+      top: 0;
+      left: 0;
+      right: 0;
+      height: 205px;
+      background: linear-gradient(180deg, rgba(20, 21, 23, 0) 20%, rgba(20, 21, 23, 0.86) 78%, #141517 100%);
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    .card-content {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+    }
+
+    .plan-name {
+      font-size: 1.05rem;
+      font-weight: 600;
+      color: #f0f3f6;
+      margin-bottom: 6px;
+    }
+
+    .plan-desc {
+      font-size: 0.82rem;
+      color: #b4bbc3;
+      line-height: 1.4;
+      min-height: 36px;
+      margin-bottom: 18px;
+    }
+
+    .price-row {
+      display: flex;
+      align-items: baseline;
+      margin-bottom: 6px;
+    }
+
+    .price-prefix {
+      font-size: 0.9rem;
+      color: #b4bbc3;
+      margin-right: 6px;
+    }
+
+    .price-amount {
+      font-size: 2.85rem;
+      font-weight: 400;
+      letter-spacing: -0.03em;
+      color: #ffffff;
+      line-height: 1;
+    }
+
+    .maintenance-note {
+      font-size: 0.8rem;
+      color: #7ee3be;
+      margin-bottom: 28px;
+      font-weight: 500;
+    }
+
+    .maintenance-note.muted {
+      color: #9ea4ac;
+      font-weight: 400;
+    }
+
+    /* Features Divider */
+    .divider {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .divider::before,
+    .divider::after {
+      content: "";
+      flex: 1;
+      height: 1px;
+      background: rgba(255, 255, 255, 0.12);
+    }
+
+    .divider span {
+      font-size: 0.78rem;
+      color: #8c929a;
+      font-weight: 500;
+      letter-spacing: 0.02em;
+    }
+
+    /* Features List */
+    .features-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 13px;
+      margin-bottom: 36px;
+      flex-grow: 1;
+    }
+
+    .features-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 0.82rem;
+      color: #b2b8c0;
+      line-height: 1.42;
+    }
+
+    .features-list li strong {
+      color: #ffffff;
+      font-weight: 600;
+    }
+
+    .features-list li.off {
+      color: #5a6068;
+    }
+
+    .icon-check, .icon-cross, .icon-plus {
+      flex-shrink: 0;
+      width: 15px;
+      height: 15px;
+      margin-top: 2px;
+    }
+
+    .icon-check { color: #62c4a8; }
+    .icon-cross { color: #4f555d; }
+    .icon-plus { color: #f2c48d; }
+
+
+    .maintenance-note { margin-bottom: 6px; }
+    .onepay-note {
+      font-size: 0.76rem;
+      color: #9ea4ac;
+      line-height: 1.4;
+      min-height: 32px;
+      margin-bottom: 24px;
+    }
+    .onepay-note strong { color: #e6eaee; font-weight: 600; }
+    .features { flex-grow: 1; margin-bottom: 28px; }
+    .features .features-list { margin-bottom: 18px; flex-grow: 0; gap: 10px; }
+    .feature-group-title {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #7ee3be;
+      padding-bottom: 8px;
+      margin-bottom: 12px;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+    }
+    .table-wrapper:not(.expanded) tr.extra { display: none; }
+    .btn.toggle-table { width: auto; padding: 0 28px; margin: 18px auto 0; }
+
+    /* CTA Buttons */
+    .btn {
+      width: 100%;
+      height: 46px;
+      border-radius: 999px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 500;
+      cursor: pointer;
+      transition: all 0.2s ease;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-decoration: none;
+      border: none;
+    }
+
+    .btn-dark {
+      background-color: #1c1d20;
+      color: #e2e5e9;
+      border: 1px solid rgba(255, 255, 255, 0.06);
+    }
+
+    .btn-dark:hover {
+      background-color: #26282c;
+      color: #ffffff;
+    }
+
+    .btn-featured {
+      background: linear-gradient(90deg, #82e3b6 0%, #58cbe0 100%);
+      color: #0d1615;
+      font-weight: 600;
+      box-shadow: 0 8px 24px rgba(104, 216, 200, 0.22);
+    }
+
+    .btn-featured:hover {
+      filter: brightness(1.06);
+      box-shadow: 0 10px 28px rgba(104, 216, 200, 0.34);
+    }
+
+    /* Comparison Table Section */
+    .comparison-section {
+      margin-top: 68px;
+    }
+
+    .comparison-header {
+      margin-bottom: 24px;
+      max-width: 680px;
+    }
+
+    .comparison-header h2 {
+      font-size: clamp(1.5rem, 2.5vw, 2.05rem);
+      font-weight: 500;
+      letter-spacing: -0.02em;
+      color: #f4f5f6;
+      margin-bottom: 8px;
+    }
+
+    .comparison-header p {
+      font-size: 0.92rem;
+      color: #9ba1a8;
+      line-height: 1.5;
+    }
+
+    .table-wrapper {
+      background: rgba(20, 21, 23, 0.92);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 16px;
+      overflow-x: auto;
+      box-shadow: 0 20px 44px rgba(0, 0, 0, 0.38);
+    }
+
+    table.comparison-table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 760px;
+      text-align: left;
+    }
+
+    table.comparison-table thead th {
+      padding: 18px 20px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #eef1f4;
+      background: rgba(255, 255, 255, 0.03);
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    table.comparison-table thead th.col-featured {
+      color: #82e3b6;
+      background: rgba(130, 227, 182, 0.06);
+    }
+
+    table.comparison-table tbody td {
+      padding: 14px 20px;
+      font-size: 0.83rem;
+      color: #b4bbc3;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      vertical-align: middle;
+    }
+
+    table.comparison-table tbody tr:last-child td {
+      border-bottom: none;
+    }
+
+    table.comparison-table tbody tr:hover {
+      background: rgba(255, 255, 255, 0.02);
+    }
+
+    table.comparison-table tbody td:first-child {
+      color: #e6eaee;
+      font-weight: 500;
+    }
+
+    table.comparison-table tbody td.col-featured {
+      background: rgba(130, 227, 182, 0.03);
+      color: #e9f5f0;
+    }
+
+
+    table.comparison-table tr.group-row td {
+      background: rgba(130, 227, 182, 0.07);
+      color: #82e3b6;
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 12px 20px;
+    }
+    table.comparison-table tr.group-row:hover { background: none; }
+    table.comparison-table th:first-child,
+    table.comparison-table tbody tr:not(.group-row) td:first-child {
+      position: sticky;
+      left: 0;
+      z-index: 1;
+      background: #17181b;
+      width: 28%;
+    }
+    table.comparison-table thead th { position: sticky; top: 0; }
+    table.comparison-table th:not(:first-child),
+    table.comparison-table td:not(:first-child) { text-align: center; }
+
+    .val-yes {
+      color: #62c4a8;
+      font-weight: 600;
+    }
+
+    .val-no {
+      color: #5c626b;
+    }
+
+    .val-extra {
+      color: #f2c48d;
+      font-weight: 500;
+    }
+
+    /* Footer Info Cards */
+    .info-grid {
+      margin-top: 44px;
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 20px;
+    }
+
+    @media (max-width: 860px) {
+      .info-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    .info-box {
+      background: rgba(20, 21, 23, 0.85);
+      border: 1px solid rgba(255, 255, 255, 0.06);
+      border-radius: 14px;
+      padding: 20px 22px;
+    }
+
+    .info-box h3 {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: #eef1f4;
+      margin-bottom: 6px;
+    }
+
+    .info-box p {
+      font-size: 0.82rem;
+      color: #9ba1a8;
+      line-height: 1.5;
+    }
+
+    .legal-footer {
+      margin-top: 24px;
+      font-size: 0.76rem;
+      color: #6c727a;
+      display: flex;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    /* ===== Capa comercial ===== */
+    :root { --grad: linear-gradient(90deg, #3ddc84 0%, #c6e83a 33%, #ffb02e 66%, #ff3a1f 100%); }
+    .eyebrow { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .grad-text { background: var(--grad); -webkit-background-clip: text; background-clip: text; color: transparent; font-weight: 600; }
+    .header { max-width: 760px; margin-bottom: 36px; }
+    .hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 26px; }
+    .hero-ctas .btn { width: auto; padding: 0 26px; }
+    .btn-hero { background: var(--grad); color: #140d08; font-weight: 700; box-shadow: 0 10px 30px rgba(255, 140, 40, 0.25); }
+    .btn-hero:hover { filter: brightness(1.08); transform: translateY(-1px); }
+    .btn-ghost { background: rgba(255, 255, 255, 0.04); color: #f0f3f6; border: 1px solid rgba(255, 255, 255, 0.18); }
+    .btn-ghost:hover { background: rgba(255, 255, 255, 0.09); }
+    .trust-row { list-style: none; display: flex; flex-wrap: wrap; gap: 8px 18px; margin-top: 22px; font-size: 0.82rem; color: #c3c9cf; }
+    .grad-bar { height: 3px; border-radius: 3px; background: var(--grad); margin-bottom: 26px; opacity: 0.9; }
+    .offer-banner { display: flex; align-items: center; gap: 12px; padding: 14px 18px; margin-bottom: 30px; border-radius: 12px; font-size: 0.88rem; color: #e6eaee;
+      background: linear-gradient(90deg, rgba(61, 220, 132, 0.10), rgba(255, 58, 31, 0.10)); border: 1px solid rgba(255, 176, 46, 0.30); }
+    .offer-icon { font-size: 1.2rem; }
+
+    .card-esencial    { --a1: #3ddc84; --a2: #9be15d; }
+    .card-profesional { --a1: #c6e83a; --a2: #f2d43a; }
+    .card-premium     { --a1: #ffb02e; --a2: #ff7a1f; }
+    .card-medida      { --a1: #ff5a1f; --a2: #ff2a2a; }
+    .card:hover { border-color: var(--a1); box-shadow: 0 28px 56px rgba(0, 0, 0, 0.5), 0 0 0 1px var(--a1); }
+    .card-featured { border-color: var(--a1); box-shadow: 0 28px 60px rgba(198, 232, 58, 0.16); transform: scale(1.02); }
+    .card-featured:hover { transform: scale(1.02) translateY(-4px); }
+    .badge-popular { color: #140d08; background: linear-gradient(90deg, var(--a1), var(--a2)); border: none; font-weight: 700; }
+    .plan-tag { display: inline-block; align-self: flex-start; font-size: 0.68rem; font-weight: 700; letter-spacing: 0.1em; text-transform: uppercase;
+      color: var(--a1); background: rgba(10, 10, 12, 0.55); border: 1px solid var(--a1); border-radius: 999px; padding: 3px 10px; margin-bottom: 12px; }
+    .plan-name { font-size: 1.35rem; }
+    .card .maintenance-note, .card .feature-group-title { color: var(--a1); }
+    .card .icon-check { color: var(--a1); }
+    .save-chip { display: inline-block; margin-left: 4px; padding: 1px 8px; border-radius: 999px; font-size: 0.7rem; font-weight: 700;
+      color: #140d08; background: var(--a1); white-space: nowrap; }
+    .btn-accent { background: linear-gradient(90deg, var(--a1), var(--a2)); color: #140d08; font-weight: 700; }
+    .btn-accent:hover { filter: brightness(1.08); box-shadow: 0 10px 26px rgba(0, 0, 0, 0.4); }
+    .card-featured .btn-accent { height: 50px; box-shadow: 0 10px 28px rgba(198, 232, 58, 0.30); }
+
+    table.comparison-table thead th:nth-child(2) { color: #3ddc84; }
+    table.comparison-table thead th:nth-child(3) { color: #c6e83a; }
+    table.comparison-table thead th:nth-child(4) { color: #ffb02e; }
+    table.comparison-table thead th:nth-child(5) { color: #ff5a1f; }
+    table.comparison-table thead th { border-bottom: 2px solid transparent; border-image: var(--grad) 1; }
+
+    .final-cta { margin-top: 56px; padding: 44px 28px; text-align: center; border-radius: 20px; position: relative; overflow: hidden;
+      background: linear-gradient(120deg, rgba(61, 220, 132, 0.14), rgba(255, 176, 46, 0.12) 55%, rgba(255, 58, 31, 0.16)); border: 1px solid rgba(255, 255, 255, 0.10); }
+    .final-cta h2 { font-size: clamp(1.5rem, 2.6vw, 2.1rem); font-weight: 600; letter-spacing: -0.02em; margin-bottom: 10px; }
+    .final-cta p { color: #c3c9cf; max-width: 520px; margin: 0 auto 22px; line-height: 1.5; }
+    .final-cta .btn { width: auto; display: inline-flex; padding: 0 30px; }
+    html { scroll-behavior: smooth; }
+    @media (max-width: 1180px) { .card-featured { transform: none; } .card-featured:hover { transform: translateY(-4px); } }
+
+    /* ===== Tono profesional (sobrescribe la capa comercial) ===== */
+    .bg-aurora { opacity: 0.32; }
+    .card::before { opacity: 0.55; }
+    .eyebrow { background: none; color: #a1a6ad; }
+    .btn-hero { background: #f4f5f6; color: #0b0c0e; box-shadow: none; }
+    .btn-hero:hover { background: #ffffff; filter: none; }
+    .grad-bar { height: 1px; opacity: 0.6; }
+    .offer-banner { background: rgba(255, 255, 255, 0.03); border-color: rgba(255, 255, 255, 0.08); color: #b4bbc3; }
+    .offer-banner strong { color: #f0f3f6; }
+    .plan-tag { border: none; background: none; padding: 0; letter-spacing: 0.12em; }
+    .card .feature-group-title { color: #8c929a; }
+    .save-chip { background: transparent; color: var(--a1); border: 1px solid var(--a1); font-weight: 600; }
+    .badge-popular { background: rgba(13, 14, 16, 0.85); color: var(--a1); border: 1px solid var(--a1); font-weight: 600; }
+    .card-featured { transform: none; box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45); }
+    .card-featured:hover { transform: translateY(-4px); }
+    .btn-accent { background: #1c1d20; color: #e2e5e9; border: 1px solid rgba(255, 255, 255, 0.08); font-weight: 600; }
+    .btn-accent:hover { background: #26282c; color: #ffffff; box-shadow: none; filter: none; }
+    .card-featured .btn-accent { height: 46px; background: var(--a1); color: #0b0c0e; border: none; box-shadow: none; }
+    .card-featured .btn-accent:hover { filter: brightness(1.06); background: var(--a1); }
+    table.comparison-table thead th { border-image: none; border-bottom: 1px solid rgba(255, 255, 255, 0.1); }
+    .final-cta { background: rgba(20, 21, 23, 0.9); border-color: rgba(255, 255, 255, 0.08); }
+
+
+    /* ===== Verde original ===== */
+    .bg-aurora {
+      left: auto; top: -180px; right: -120px; width: 920px; height: 760px; opacity: 1; filter: blur(55px);
+      background:
+        radial-gradient(circle at 68% 28%, rgba(235, 255, 250, 0.90) 0%, rgba(155, 240, 215, 0.68) 22%, rgba(24, 150, 128, 0.42) 45%, rgba(11, 12, 14, 0) 70%),
+        radial-gradient(circle at 35% 20%, rgba(20, 130, 115, 0.48) 0%, rgba(11, 12, 14, 0) 60%);
+    }
+    .card::before { opacity: 1; }
+    .card-esencial::before { background:
+      radial-gradient(ellipse 95% 80% at 75% 0%, rgba(220, 248, 240, 0.80) 0%, rgba(92, 205, 185, 0.50) 38%, rgba(18, 110, 100, 0.22) 68%, transparent 100%),
+      radial-gradient(ellipse 70% 70% at 15% 5%, rgba(16, 115, 105, 0.60) 0%, transparent 75%); }
+    .card-profesional::before { background:
+      radial-gradient(ellipse 110% 75% at 55% 0%, rgba(235, 255, 250, 0.94) 0%, rgba(130, 225, 215, 0.68) 42%, rgba(45, 145, 140, 0.28) 75%, transparent 100%),
+      linear-gradient(180deg, rgba(160, 235, 225, 0.45) 0%, transparent 100%); }
+    .card-premium::before { background:
+      radial-gradient(ellipse 75% 85% at 62% 8%, rgba(195, 255, 235, 0.88) 0%, rgba(42, 205, 165, 0.62) 38%, rgba(15, 110, 95, 0.24) 70%, transparent 100%),
+      radial-gradient(ellipse 65% 65% at 15% 15%, rgba(14, 95, 85, 0.52) 0%, transparent 75%); }
+    .card-medida::before { background:
+      radial-gradient(ellipse 85% 80% at 50% 0%, rgba(190, 240, 255, 0.82) 0%, rgba(72, 185, 205, 0.55) 40%, rgba(18, 95, 115, 0.22) 72%, transparent 100%); }
+    .card-esencial, .card-profesional, .card-premium, .card-medida { --a1: #7ee3be; --a2: #58cbe0; }
+    .card .icon-check { color: #62c4a8; }
+    .grad-bar { display: none; }
+    .grad-text { background: linear-gradient(90deg, #82e3b6 0%, #58cbe0 100%); -webkit-background-clip: text; background-clip: text; color: transparent; }
+    .card-featured, .card-featured:hover { border-color: rgba(130, 227, 182, 0.35); box-shadow: 0 28px 56px rgba(18, 120, 102, 0.24); }
+    .card:hover { border-color: rgba(255, 255, 255, 0.16); box-shadow: 0 24px 48px rgba(0, 0, 0, 0.45); }
+    .badge-popular { color: #82e3b6; border-color: rgba(130, 227, 182, 0.45); }
+    .save-chip { color: #7ee3be; border-color: rgba(126, 227, 190, 0.45); }
+    .card-featured .btn-accent, .card-featured .btn-accent:hover { background: linear-gradient(90deg, #82e3b6 0%, #58cbe0 100%); color: #0d1615; box-shadow: 0 8px 24px rgba(104, 216, 200, 0.22); }
+    table.comparison-table thead th:nth-child(n) { color: #eef1f4; }
+    table.comparison-table thead th.col-featured { color: #82e3b6; }
+
+    /* ===== Mismo tono en las 4 tarjetas ===== */
+    .card-esencial::before, .card-profesional::before, .card-premium::before, .card-medida::before { background:
+      radial-gradient(ellipse 95% 80% at 70% 0%, rgba(220, 248, 240, 0.80) 0%, rgba(92, 205, 185, 0.50) 38%, rgba(18, 110, 100, 0.22) 68%, transparent 100%),
+      radial-gradient(ellipse 70% 70% at 15% 5%, rgba(16, 115, 105, 0.60) 0%, transparent 75%); }
+
+    /* ===== Tarjetas compactas ===== */
+    .includes-strip { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-bottom: 28px; font-size: 0.8rem; color: #b4bbc3; }
+    .includes-strip span:not(.includes-title) { padding: 5px 12px; border-radius: 999px; border: 1px solid rgba(255, 255, 255, 0.09); background: rgba(255, 255, 255, 0.03); }
+    .includes-title { font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: #7ee3be; margin-right: 6px; }
+    .onepay-note { min-height: 34px; margin-bottom: 18px; }
+    .features { margin-bottom: 22px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.08); }
+    .features .features-list { margin-bottom: 0; gap: 11px; }
+    .plus-prev { font-size: 0.78rem; color: #8c929a; margin-bottom: 12px; }
+    .delivery { margin-top: 18px; font-size: 0.78rem; color: #8c929a; }
+    .delivery strong { color: #e6eaee; font-weight: 600; }
+    .see-all { display: block; margin-top: 12px; text-align: center; font-size: 0.78rem; color: #8c929a; text-decoration: underline; text-underline-offset: 3px; }
+    .see-all:hover { color: #7ee3be; }
+
+    .includes-strip { justify-content: flex-start; }
+
+    /* ===== Tarjetas limpias ===== */
+    .card .maintenance-note { margin-bottom: 22px; }
+    .plan-name { margin-bottom: 16px; }
+    .below-cards { margin-top: 22px; display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 32px; text-align: center; font-size: 0.84rem; color: #9ba1a8; }
+    .below-cards strong { color: #e6eaee; font-weight: 600; }
+
+    /* ===== Contenido completo + tabla de ticks ===== */
+    .features { border-top: none; padding-top: 0; }
+    .features .features-list { margin-bottom: 16px; }
+    .delivery { margin-top: 0; }
+    .tick { color: #62c4a8; font-weight: 700; font-size: 1rem; }
+
+    /* ===== Banda "Más vendido" ===== */
+    .card .badge-popular { top: 0; left: 0; right: 0; border: none; border-radius: 0; padding: 8px 0; text-align: center;
+      background: linear-gradient(90deg, #82e3b6 0%, #58cbe0 100%); color: #0d1615; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.14em; backdrop-filter: none; }
+
+    /* ===== Preguntas frecuentes ===== */
+    .faq-section { margin-top: 64px; max-width: 860px; margin-left: auto; margin-right: auto; }
+    .faq-section h2 { font-size: clamp(1.5rem, 2.5vw, 2.05rem); font-weight: 500; letter-spacing: -0.02em; color: #f4f5f6; margin-bottom: 20px; text-align: center; }
+    .faq-item { border-bottom: 1px solid rgba(255, 255, 255, 0.08); }
+    .faq-item summary { list-style: none; cursor: pointer; padding: 18px 4px; font-size: 0.95rem; font-weight: 500; color: #eef1f4;
+      display: flex; justify-content: space-between; align-items: center; gap: 16px; }
+    .faq-item summary::-webkit-details-marker { display: none; }
+    .faq-item summary::after { content: "+"; font-size: 1.3rem; font-weight: 300; color: #7ee3be; transition: transform 0.2s ease; }
+    .faq-item[open] summary::after { transform: rotate(45deg); }
+    .faq-item summary:hover { color: #ffffff; }
+    .faq-item p { padding: 0 4px 18px; font-size: 0.88rem; color: #9ba1a8; line-height: 1.6; }
+    .faq-item p { overflow: hidden; color: #c9ced4; }
+
+    /* ===== Entrada suave al cargar ===== */
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes fadeUp { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    .bg-aurora { animation: fadeIn 1.6s ease both; }
+    .container > * { animation: fadeUp 0.9s ease backwards; }
+    .container > *:nth-child(2) { animation-delay: 0.25s; }
+    .container > *:nth-child(3) { animation-delay: 0.45s; }
+    .container > *:nth-child(n+4) { animation-delay: 0.6s; }
+    .cards-grid .card { animation: fadeUp 0.9s ease backwards; }
+    .cards-grid .card:nth-child(1) { animation-delay: 0.35s; }
+    .cards-grid .card:nth-child(2) { animation-delay: 0.5s; }
+    .cards-grid .card:nth-child(3) { animation-delay: 0.65s; }
+    .cards-grid .card:nth-child(4) { animation-delay: 0.8s; }
+    @media (prefers-reduced-motion: reduce) { .bg-aurora, .container > *, .cards-grid .card { animation: none; } }
+
+    /* ===== Cabecera simple ===== */
+    .header { max-width: none; text-align: center; margin: 8px 0 40px; }
+    .header h1 { font-size: clamp(2rem, 3.4vw, 2.75rem); font-weight: 500; margin-bottom: 0; }
+
+    /* ===== "Más vendido" sobrio ===== */
+    .card .badge-popular { background: #7ee3be; color: #0b1512; text-transform: none; letter-spacing: 0; font-size: 0.8rem; font-weight: 600; padding: 7px 0; }
+
+    /* ===== "Más vendido" en cinta de esquina ===== */
+    .card .badge-popular { top: 26px; right: -44px; left: auto; width: 180px; padding: 6px 0; transform: rotate(45deg);
+      background: #7ee3be; color: #0b1512; font-size: 0.72rem; font-weight: 800; letter-spacing: 0.06em; text-transform: uppercase;
+      box-shadow: 0 4px 14px rgba(0, 0, 0, 0.35); }
+
+    /* ===== Separación y brillo del plan Profesional ===== */
+    .cards-grid { gap: 44px; }
+    .card-featured, .card-featured:hover {
+      border-color: rgba(126, 227, 190, 0.55);
+      box-shadow: 0 0 0 1px rgba(126, 227, 190, 0.25), 0 0 30px rgba(126, 227, 190, 0.45), 0 0 80px rgba(88, 203, 224, 0.30), 0 0 140px rgba(126, 227, 190, 0.18), 0 24px 48px rgba(0, 0, 0, 0.45);
+    }
+
+    /* ===== "Más vendido" centrado sobre el borde ===== */
+    .card-featured { overflow: visible; }
+    .card-featured::before, .card-featured::after { border-radius: 16px 16px 0 0; }
+    .card .badge-popular { top: -14px; left: 50%; right: auto; width: auto; transform: translateX(-50%);
+      padding: 6px 16px; border-radius: 999px; background: #7ee3be; color: #0b1512;
+      font-size: 0.76rem; font-weight: 700; letter-spacing: 0.02em; text-transform: none; white-space: nowrap;
+      box-shadow: 0 6px 18px rgba(126, 227, 190, 0.35); }
+
+    /* ===== Textos justificados y precios alineados ===== */
+    .faq-item p { text-align: justify; hyphens: auto; -webkit-hyphens: auto; }
+    .plan-name { min-height: 1.4em; white-space: nowrap; }
+    .plan-desc { min-height: calc(0.82rem * 1.4 * 3); margin-bottom: 14px; }
+    .price-row { min-height: 2.85rem; }
+
+    /* ===== Tabla moderna ===== */
+    .table-wrapper { background: #111214; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 20px; padding: 8px 8px 16px; box-shadow: none; }
+    table.comparison-table { border-collapse: separate; border-spacing: 0; }
+    table.comparison-table thead th { background: transparent; border-bottom: 1px solid rgba(255, 255, 255, 0.08); padding: 22px 16px 18px; font-size: 0.95rem; font-weight: 600; color: #f0f3f6; vertical-align: bottom; }
+    table.comparison-table thead th:first-child { font-size: 0.78rem; font-weight: 500; color: #8c929a; }
+    .th-price { display: block; margin-top: 4px; font-size: 0.8rem; font-weight: 400; color: #8c929a; }
+    table.comparison-table thead th.col-featured { color: #7ee3be; background: rgba(126, 227, 190, 0.07); border-radius: 14px 14px 0 0; }
+    table.comparison-table thead th.col-featured .th-price { color: #b9f0db; }
+    table.comparison-table tbody td { border-bottom: 1px solid rgba(255, 255, 255, 0.045); padding: 13px 16px; font-size: 0.85rem; }
+    table.comparison-table tbody td.col-featured { background: rgba(126, 227, 190, 0.07); }
+    table.comparison-table tbody tr:last-child td.col-featured { border-radius: 0 0 14px 14px; }
+    table.comparison-table tbody tr:last-child td { border-bottom: none; }
+    table.comparison-table tbody tr:not(.group-row):hover td { background: rgba(255, 255, 255, 0.025); }
+    table.comparison-table tbody tr:not(.group-row):hover td.col-featured { background: rgba(126, 227, 190, 0.11); }
+    table.comparison-table tr.group-row td { background: transparent; color: #7ee3be; font-size: 0.7rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; padding: 28px 16px 10px; border-bottom: none; }
+    table.comparison-table tr.group-row td.col-featured { background: rgba(126, 227, 190, 0.07); }
+    table.comparison-table th:first-child, table.comparison-table tbody tr td:first-child { background: #111214; }
+    table.comparison-table tbody td:first-child { color: #dfe3e7; font-weight: 400; }
+    .tick { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; border-radius: 50%;
+      background: rgba(126, 227, 190, 0.14); color: #7ee3be; font-size: 0.78rem; font-weight: 700; }
+    table.comparison-table .val-no { color: rgba(255, 255, 255, 0.16); }
+
+    table.comparison-table tbody tr:not(.group-row) td:first-child { background: #111214; }
+    table.comparison-table tbody tr:not(.group-row):hover td:first-child { background: #16171a; }
+    table.comparison-table tbody tr.group-row td:first-child { color: #7ee3be; font-weight: 600; }
+
+    /* ===== Preguntas frecuentes modernas ===== */
+    .faq-section { margin-top: 72px; }
+    .faq-section h2 { margin-bottom: 28px; }
+    .faq-item { background: #111214; border: 1px solid rgba(255, 255, 255, 0.06); border-radius: 16px; margin-bottom: 12px; padding: 0 22px; transition: border-color 0.25s ease, background 0.25s ease; }
+    .faq-item:hover { border-color: rgba(255, 255, 255, 0.12); }
+    .faq-item[open] { border-color: rgba(126, 227, 190, 0.35); background: #121615; }
+    .faq-item summary { padding: 20px 0; font-size: 0.95rem; }
+    .faq-item summary::after { content: "+"; flex-shrink: 0; width: 28px; height: 28px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      background: rgba(126, 227, 190, 0.12); color: #7ee3be; font-size: 1.1rem; line-height: 1; }
+    .faq-item[open] summary::after { background: #7ee3be; color: #0b1512; }
+    .faq-item p { padding: 0 44px 20px 0; }
+
+    table.comparison-table tbody tr:last-child td.col-featured { border-radius: 0 0 14px 14px; }
+
+    /* ===== Profesional destacado sin franja ===== */
+    table.comparison-table thead th.col-featured,
+    table.comparison-table tbody td.col-featured,
+    table.comparison-table tr.group-row td.col-featured,
+    table.comparison-table tbody tr:not(.group-row):hover td.col-featured { background: transparent; }
+    table.comparison-table tbody tr:not(.group-row):hover td.col-featured { background: rgba(255, 255, 255, 0.025); }
+    table.comparison-table thead th.col-featured { color: #7ee3be; }
+    table.comparison-table td.col-featured .tick { background: #7ee3be; color: #0b1512; }
+
+    /* ===== Contacto final ===== */
+    .cta-buttons { display: flex; justify-content: center; gap: 12px; flex-wrap: wrap; }
+    .cta-buttons .btn { width: auto; display: inline-flex; gap: 8px; padding: 0 24px; }
+    .btn-whatsapp { background: #25d366; color: #06210f; font-weight: 600; }
+    .btn-whatsapp:hover { filter: brightness(1.06); }
+    .cta-person { margin-top: 18px; font-size: 0.82rem; color: #8c929a; }
+    .cta-person a { color: #b4bbc3; text-decoration: underline; text-underline-offset: 3px; }
+
+    /* ===== Fondo del bloque de contacto ===== */
+    .final-cta {
+      background:
+        radial-gradient(ellipse 55% 85% at 50% 0%, rgba(220, 248, 240, 0.30) 0%, rgba(92, 205, 185, 0.26) 25%, rgba(18, 110, 100, 0.16) 55%, transparent 80%),
+        radial-gradient(ellipse 40% 70% at 50% 100%, rgba(88, 203, 224, 0.10) 0%, transparent 70%),
+        #111214;
+      border-color: rgba(126, 227, 190, 0.22);
+    }
+
+    /* ===== Contacto sin cuadro ===== */
+    .final-cta { background: none; border: none; border-radius: 0; padding: 56px 20px 40px; margin-top: 64px; border-top: none; }
+
+    .cta-contacts { margin-top: 22px; display: flex; flex-direction: column; gap: 8px; font-size: 0.88rem; color: #c9ced4; }
+    .cta-contacts a { color: #e6eaee; text-decoration: none; }
+    .cta-contacts a:hover { color: #7ee3be; }
+    .cta-label { color: #7ee3be; font-size: 0.72rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; margin-right: 10px; }
+    .cta-contacts .sep { color: #5c626b; margin: 0 10px; }
+  </style>
+</head>
+<body>
+
+  <div class="bg-aurora"></div>
+
+  <main class="container">
+    <header class="header">
+      <h1>Planes y <span class="grad-text">precios</span></h1>
+    </header>
+
+    <div class="grad-bar"></div>
+
+
+    <section class="cards-grid" id="planes">
+      <!-- 1. PLAN ESENCIAL -->
+      <article class="card card-esencial">
+        <div class="card-content">
+          <div class="plan-name">Esencial</div>
+          <p class="plan-desc">Presencia profesional en Google para que te encuentren y te llamen.</p>
+          <div class="price-row">
+            <span class="price-amount">290 €</span>
+          </div>
+          <div class="maintenance-note">+ 15 €/mes mantenimiento</div>
+          <div class="onepay-note">o <strong>350 €</strong> pago único, con 6 meses de mantenimiento</div>
+
+          <div class="features">
+            <div class="feature-group-title">Tu web</div>
+            <ul class="features-list">
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Web de <strong>1 página</strong> con la imagen de tu negocio</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Servicios, horario, ubicación y contacto en un solo sitio</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Adaptada a móvil y con conexión segura (https)</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Aviso legal, privacidad y cookies (RGPD)</span></li>
+            </ul>
+            <div class="feature-group-title">Para conseguir clientes</div>
+            <ul class="features-list">
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Botones de <strong>llamar, WhatsApp y cómo llegar</strong></span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>SEO básico para que Google encuentre tu web</span></li>
+              <li><svg class="icon-plus" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><line x1="8" y1="3.5" x2="8" y2="12.5"></line><line x1="3.5" y1="8" x2="12.5" y2="8"></line></svg><span>Opcional: placa NFC + QR para reseñas (<strong>+39 €</strong>)</span></li>
+            </ul>
+            <p class="delivery">Entrega en <strong>1 semana</strong> · 1 ronda de cambios</p>
+          </div>
+
+          <button class="btn btn-accent" type="button">Quiero mi web en 1 semana</button>
+          <a href="#comparativa" class="see-all">Ver todo lo que incluye</a>
+        </div>
+      </article>
+
+      <!-- 2. PLAN PROFESIONAL -->
+      <article class="card card-profesional card-featured">
+        <span class="badge-popular">Más vendido</span>
+        <div class="card-content">
+          <div class="plan-name">Profesional</div>
+          <p class="plan-desc">Capta clientes en tu ciudad posicionando cada servicio en Google.</p>
+          <div class="price-row">
+            <span class="price-amount">520 €</span>
+          </div>
+          <div class="maintenance-note">+ 25 €/mes mantenimiento</div>
+          <div class="onepay-note">o <strong>620 €</strong> pago único, con 6 meses de mantenimiento</div>
+
+          <div class="features">
+            <div class="feature-group-title">Tu web</div>
+            <ul class="features-list">
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Todo lo del Esencial, con <strong>hasta 6 páginas</strong></span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Una página propia para cada servicio principal</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Galería de fotos, equipo y formulario de contacto</span></li>
+            </ul>
+            <div class="feature-group-title">Para conseguir clientes</div>
+            <ul class="features-list">
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Tus <strong>reseñas de Google</strong> mostradas en la web</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span><strong>SEO local</strong> y Perfil de empresa en Google (Maps)</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Estadísticas de visitas, llamadas y clics</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Placa NFC + QR para reseñas <strong>de regalo</strong></span></li>
+            </ul>
+            <p class="delivery">Entrega en <strong>1 semana</strong> · 2 rondas de cambios</p>
+          </div>
+
+          <button class="btn btn-accent" type="button">Quiero más clientes</button>
+          <a href="#comparativa" class="see-all">Ver todo lo que incluye</a>
+        </div>
+      </article>
+
+      <!-- 3. PLAN PREMIUM -->
+      <article class="card card-premium">
+        <div class="card-content">
+          <div class="plan-name">Premium</div>
+          <p class="plan-desc">Automatiza citas, genera confianza y atrae también público extranjero.</p>
+          <div class="price-row">
+            <span class="price-amount">890 €</span>
+          </div>
+          <div class="maintenance-note">+ 30 €/mes mantenimiento</div>
+          <div class="onepay-note">o <strong>990 €</strong> pago único, con 6 meses de mantenimiento</div>
+
+          <div class="features">
+            <div class="feature-group-title">Tu web</div>
+            <ul class="features-list">
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Todo lo del Profesional, con <strong>hasta 12 páginas</strong></span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span><strong>Web bilingüe</strong> (español + inglés)</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Textos de venta redactados por nosotros</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Optimización avanzada de velocidad en móvil</span></li>
+            </ul>
+            <div class="feature-group-title">Para conseguir clientes</div>
+            <ul class="features-list">
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span><strong>Reservas o citas online</strong> con recordatorios</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Blog y galería de trabajos para posicionar en Google</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Placa NFC + QR para reseñas <strong>de regalo</strong></span></li>
+            </ul>
+            <p class="delivery">Entrega en <strong>2–3 semanas</strong> · 3 rondas de cambios</p>
+          </div>
+
+          <button class="btn btn-accent" type="button">Quiero automatizar mi negocio</button>
+          <a href="#comparativa" class="see-all">Ver todo lo que incluye</a>
+        </div>
+      </article>
+
+      <!-- 4. PLAN A MEDIDA / E-COMMERCE -->
+      <article class="card card-medida">
+        <div class="card-content">
+          <div class="plan-name">A medida / Tienda</div>
+          <p class="plan-desc">Venta online, integraciones con tu programa o funcionalidades especiales.</p>
+          <div class="price-row">
+            <span class="price-prefix">desde</span>
+            <span class="price-amount">1.350 €</span>
+          </div>
+          <div class="maintenance-note">Mantenimiento según alcance</div>
+          <div class="onepay-note">Pago único o por fases, según proyecto</div>
+
+          <div class="features">
+            <div class="feature-group-title">Tu web</div>
+            <ul class="features-list">
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Todo lo del Premium, adaptado a tu proyecto</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Web en los idiomas que necesites</span></li>
+            </ul>
+            <div class="feature-group-title">Para conseguir clientes</div>
+            <ul class="features-list">
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span><strong>Tienda online</strong> con pago por tarjeta y Bizum</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Área privada para clientes</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Conexión con tu programa de gestión o reservas</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Automatizaciones: emails, avisos y facturas</span></li>
+              <li><svg class="icon-check" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="3.5 8.5 6.5 11.5 12.5 4.5"></polyline></svg><span>Placa NFC + QR para reseñas <strong>de regalo</strong></span></li>
+            </ul>
+            <p class="delivery">Entrega <strong>según el proyecto</strong> · presupuesto cerrado sin compromiso</p>
+          </div>
+
+          <button class="btn btn-accent" type="button">Cuéntame tu idea</button>
+          <a href="#comparativa" class="see-all">Ver todo lo que incluye</a>
+        </div>
+      </article>
+
+    </section>
+
+
+    <!-- Tabla comparativa de lo que incluye cada modelo -->
+    <section class="comparison-section" id="comparativa">
+      <div class="comparison-header">
+        <h2>Comparativa completa de planes</h2>
+        <p>Qué incluye cada plan de un vistazo. Empieza por el que necesitas hoy y amplía cuando quieras pagando solo la diferencia.</p>
+      </div>
+
+      <div class="table-wrapper">
+        <table class="comparison-table">
+          <thead>
+            <tr>
+              <th>Qué incluye</th>
+              <th>Esencial<span class="th-price">290 €</span></th>
+              <th class="col-featured">Profesional<span class="th-price">520 €</span></th>
+              <th>Premium<span class="th-price">890 €</span></th>
+              <th>A medida / Tienda<span class="th-price">desde 1.350 €</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="group-row"><td>Incluido en todos los planes</td><td></td><td class="col-featured"></td><td></td><td></td></tr>
+            <tr>
+              <td>Diseño a medida con tu imagen</td>
+              <td><span class="tick">✓</span></td>
+              <td class="col-featured"><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Adaptada a móvil y https</td>
+              <td><span class="tick">✓</span></td>
+              <td class="col-featured"><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Botones de llamar, WhatsApp y cómo llegar</td>
+              <td><span class="tick">✓</span></td>
+              <td class="col-featured"><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>SEO básico</td>
+              <td><span class="tick">✓</span></td>
+              <td class="col-featured"><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Aviso legal, privacidad y cookies (RGPD)</td>
+              <td><span class="tick">✓</span></td>
+              <td class="col-featured"><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr class="group-row"><td>Desde el plan Profesional</td><td></td><td class="col-featured"></td><td></td><td></td></tr>
+            <tr>
+              <td>Página propia para cada servicio (hasta 6)</td>
+              <td></td>
+              <td class="col-featured"><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Galería de fotos y trabajos</td>
+              <td></td>
+              <td class="col-featured"><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Formulario de contacto</td>
+              <td></td>
+              <td class="col-featured"><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Reseñas de Google en la web</td>
+              <td></td>
+              <td class="col-featured"><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>SEO local y Perfil de empresa en Google</td>
+              <td></td>
+              <td class="col-featured"><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Estadísticas de visitas y clics</td>
+              <td></td>
+              <td class="col-featured"><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Placa NFC + QR para reseñas de regalo</td>
+              <td></td>
+              <td class="col-featured"><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr class="group-row"><td>Desde el plan Premium</td><td></td><td class="col-featured"></td><td></td><td></td></tr>
+            <tr>
+              <td>Hasta 12 páginas</td>
+              <td></td>
+              <td class="col-featured"></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Web bilingüe (español + inglés)</td>
+              <td></td>
+              <td class="col-featured"></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Textos de venta redactados por nosotros</td>
+              <td></td>
+              <td class="col-featured"></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Reservas o citas online con recordatorios</td>
+              <td></td>
+              <td class="col-featured"></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Blog para posicionar</td>
+              <td></td>
+              <td class="col-featured"></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Optimización avanzada de velocidad</td>
+              <td></td>
+              <td class="col-featured"></td>
+              <td><span class="tick">✓</span></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr class="group-row"><td>Solo en A medida / Tienda</td><td></td><td class="col-featured"></td><td></td><td></td></tr>
+            <tr>
+              <td>Tienda online (tarjeta y Bizum)</td>
+              <td></td>
+              <td class="col-featured"></td>
+              <td></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Área privada para clientes</td>
+              <td></td>
+              <td class="col-featured"></td>
+              <td></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Conexión con tu programa de gestión</td>
+              <td></td>
+              <td class="col-featured"></td>
+              <td></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+            <tr>
+              <td>Automatizaciones (emails, avisos, facturas)</td>
+              <td></td>
+              <td class="col-featured"></td>
+              <td></td>
+              <td><span class="tick">✓</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section class="faq-section">
+      <h2>Preguntas frecuentes</h2>
+      <details class="faq-item">
+        <summary>Ya tengo Instagram y ficha en Google Maps, ¿para qué quiero una web?</summary>
+        <p>Instagram no aparece cuando alguien busca en Google "peluquería en tu zona" o "bar cerca de mí". Una web con tu ficha de Google bien enlazada te hace aparecer en más búsquedas y da confianza: el cliente ve horarios, servicios y cómo llegar, y te llama o te escribe con un toque.</p>
+      </details>
+      <details class="faq-item">
+        <summary>No entiendo de informática, ¿tengo que hacer algo yo?</summary>
+        <p>No. Solo necesitamos tu logo si lo tienes, algunas fotos y la información de tu negocio. Del diseño, la publicación y la parte técnica nos encargamos nosotros.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cuánto tarda en estar lista?</summary>
+        <p>Los planes Esencial y Profesional están listos en 1 semana, y el Premium en 2–3 semanas. En el plan A medida te damos la fecha al cerrar el presupuesto.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Y si no me gusta cómo queda?</summary>
+        <p>Antes de publicar tienes rondas de cambios incluidas: 1 en Esencial, 2 en Profesional y 3 en Premium. La web no se publica hasta que te convence.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Puedo cambiar el horario, los precios o las fotos cuando quiera?</summary>
+        <p>Sí. El mantenimiento incluye hasta 2 cambios pequeños al mes (textos, fotos u horarios). Nos lo pides por WhatsApp y lo cambiamos nosotros.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Voy a salir el primero en Google?</summary>
+        <p>Nadie puede garantizar el primer puesto. Lo que sí hacemos es dejar tu web y tu ficha de Google preparadas para las búsquedas de tu zona, que es lo que más clientes trae a un negocio local.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Cuánto voy a pagar en total? ¿Hay gastos escondidos?</summary>
+        <p>El precio es cerrado. Pagas el 50 % al empezar y el 50 % al entregar, más la cuota mensual, que ya incluye alojamiento, dominio y seguridad. Si prefieres no pagar cuota, tienes el pago único con 6 meses de mantenimiento incluidos.</p>
+      </details>
+      <details class="faq-item">
+        <summary>¿Qué pasa si un día quiero dejar el mantenimiento?</summary>
+        <p>No hay permanencia. La web y el dominio son tuyos: te los entregamos para que los gestiones tú o con quien quieras.</p>
+      </details>
+    </section>
+
+    <section class="final-cta" id="contacto">
+      <h2>¿No sabes qué plan necesitas?</h2>
+      <p>Cuéntanos cómo es tu negocio y te decimos qué plan te sale más rentable. Gratis y sin compromiso.</p>
+      <div class="cta-buttons">
+        <a class="btn btn-whatsapp" href="https://wa.me/34644454697" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          WhatsApp 644 45 46 97
+        </a>
+        <a class="btn btn-whatsapp" href="https://wa.me/34666125404" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3z"/></svg>
+          WhatsApp 666 12 54 04
+        </a>
+      </div>
+      <div class="cta-contacts">
+        <div><a href="mailto:raulramirezdev@gmail.com">raulramirezdev@gmail.com</a><span class="sep">·</span><a href="mailto:albertogarma236@gmail.com">albertogarma236@gmail.com</a></div>
+      </div>
+    </section>
+
+  </main>
+
+  <script id="faq-anim">
+    (function () {
+      var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      var dur = reduce ? 0 : 450;
+      document.querySelectorAll('.faq-item').forEach(function (d) {
+        var s = d.querySelector('summary'), c = d.querySelector('p'), busy = false;
+        s.addEventListener('click', function (e) {
+          e.preventDefault();
+          if (busy) return; busy = true;
+          if (d.open) {
+            var h = c.offsetHeight;
+            var a = c.animate([{ height: h + 'px', paddingBottom: '20px', opacity: 1 }, { height: '0px', paddingBottom: '0px', opacity: 0 }], { duration: dur, easing: 'ease-in-out' });
+            a.onfinish = function () { d.open = false; busy = false; };
+          } else {
+            d.open = true;
+            var h2 = c.offsetHeight;
+            var b = c.animate([{ height: '0px', paddingBottom: '0px', opacity: 0 }, { height: h2 + 'px', paddingBottom: '20px', opacity: 1 }], { duration: dur, easing: 'ease-in-out' });
+            b.onfinish = function () { busy = false; };
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
